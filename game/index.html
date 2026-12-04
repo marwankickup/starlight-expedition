@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Expedition — a space exploration game</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #04060f; overflow: hidden;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; background: #04060f; box-shadow: 0 0 60px rgba(80, 120, 255, 0.15); }
+  #fallback {
+    position: fixed; inset: 0; display: none;
+    align-items: center; justify-content: center;
+    color: #cfe3ff; background: #04060f; text-align: center; padding: 24px;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<div id="fallback"><div><h1>Starlight Expedition</h1><p>This game needs JavaScript and the HTML canvas.<br>Please open it in a desktop browser.</p></div></div>
+<script type="module" src="./src/main.js"></script>
+<script>
+  window.addEventListener('error', function () {
+    document.getElementById('fallback').style.display = 'flex';
+  }, true);
+</script>
+</body>
+</html>
